@@ -118,6 +118,7 @@ export function isLaunchCandidate(p: Protocol): boolean {
 // ---------------------------------------------------------------------
 
 function median(values: number[]): number {
+  if (values.length === 0) return 0; // no peers: calibrate() clamps to the floor
   const sorted = [...values].sort((a, b) => a - b);
   const mid = sorted.length >> 1;
   return sorted.length % 2 === 1 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
