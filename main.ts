@@ -61,7 +61,10 @@ function copyFiles(from: string, to: string): string[] {
   if (!existsSync(from)) return [];
   mkdirSync(to, { recursive: true });
   const copied: string[] = [];
-  for (const name of readdirSync(from)) {
+  // Sort the names: readdir order is filesystem-dependent, and the dossier
+  // built over the output must be byte-identical on any machine, so the
+  // copy order is fixed alphabetically instead of left to the directory.
+  for (const name of readdirSync(from).sort()) {
     if (name.startsWith('.')) continue;
     const path = join(from, name);
     if (!statSync(path).isFile()) continue;
