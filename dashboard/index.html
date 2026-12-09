@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="blip"></span>
+      </div>
+      <div>
+        <h1>Token Launch Radar</h1>
+        <p class="tagline">Protocols that record no token yet, ranked by what their launch would be worth.</p>
+      </div>
+    </div>
+    <div class="mast-stats" id="mastStats"></div>
+  </div>
+</header>
+
+<main id="app">
+  <section id="boardView">
+    <div class="model-strip" id="modelStrip"></div>
+    <div class="controls" id="controls">
+      <label class="ctl grow">Search
+        <input id="q" type="search" placeholder="Protocol name or slug">
+      </label>
+      <label class="ctl">Category
+        <select id="cat"></select>
+      </label>
+      <label class="ctl">Chain
+        <select id="chain"></select>
+      </label>
+      <label class="ctl">Min TVL
+        <select id="minTvl">
+          <option value="0">Any</option>
+          <option value="25000000">$25M+</option>
+          <option value="50000000">$50M+</option>
+          <option value="100000000">$100M+</option>
+          <option value="500000000">$500M+</option>
+        </select>
+      </label>
+      <label class="ctl check">
+        <input id="watchOnly" type="checkbox"> Watchlist only
+      </label>
+      <span class="count" id="rowCount"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="board">
+        <thead>
+          <tr>
+            <th data-key="rank" class="num sortable">#</th>
+            <th data-key="name" class="sortable">Protocol</th>
+            <th data-key="category" class="sortable">Category</th>
+            <th>Chains</th>
+            <th data-key="tvl_usd" class="num sortable">TVL</th>
+            <th data-key="change_7d" class="num sortable">7d</th>
+            <th data-key="implied_value_usd" class="num sortable">Implied value</th>
+            <th data-key="ratio" class="num sortable">Value / TVL</th>
+          </tr>
+        </thead>
+        <tbody id="boardBody"></tbody>
+      </table>
+    </div>
+    <p class="foot-note" id="methodNote"></p>
+  </section>
+
+  <section id="detailView" hidden></section>
+</main>
+
+<footer class="colophon">
+  <p>Built from a sealed DefiLlama snapshot. Implied value is a model estimate, not a promise: it prices a hypothetical launch at the multiple the market already pays comparable launched protocols in the same category.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
